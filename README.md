@@ -1,4 +1,4 @@
-# backstage-plugin-tenant-ops
+# carmen-backstage-plugin-tenant-ops
 
 Tenant Operations plugin for [Carmen Blue Backstage](https://github.com/CarmenSoftware-organization/carmen-backstage).
 
@@ -8,7 +8,7 @@ registers `plugin.ts` in `src/plugins/registry.ts`.
 ## Install in the host
 
 ```bash
-git submodule add https://github.com/CarmenSoftware-organization/backstage-plugin-tenant-ops.git src/plugins/tenantOps
+git submodule add https://github.com/CarmenSoftware-organization/carmen-backstage-plugin-tenant-ops.git src/plugins/tenantOps
 ```
 
 The mount path must be exactly `src/plugins/tenantOps`: the plugin imports core

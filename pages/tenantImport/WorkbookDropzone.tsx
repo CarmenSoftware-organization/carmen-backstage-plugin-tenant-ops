@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react';
 import { Upload } from 'lucide-react';
 import { toast } from 'sonner';
-import { cn } from '../../lib/utils';
-import { useI18n } from '../../hooks/useI18n';
+import { cn } from '../../../../lib/utils';
+import { useI18n } from '../../../../hooks/useI18n';
 
 const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 

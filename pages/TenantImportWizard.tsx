@@ -1,27 +1,27 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, FileSpreadsheet, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import Layout from '../components/Layout';
-import { PageHeader } from '../components/PageHeader';
-import { Button } from '../components/ui/button';
-import { Card, CardContent } from '../components/ui/card';
-import { BuSwitcher } from '../components/BuSwitcher';
-import { DevDebugSheet } from '../components/ui/dev-debug-sheet';
-import { useUnsavedChanges } from '../hooks/useUnsavedChanges';
-import type { BusinessUnitOption } from '../hooks/useBusinessUnitSearch';
+import Layout from '../../../components/Layout';
+import { PageHeader } from '../../../components/PageHeader';
+import { Button } from '../../../components/ui/button';
+import { Card, CardContent } from '../../../components/ui/card';
+import { BuSwitcher } from '../../../components/BuSwitcher';
+import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
+import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
+import type { BusinessUnitOption } from '../../../hooks/useBusinessUnitSearch';
 import preconfigImportService from '../services/preconfigImportService';
-import { parseApiError } from '../utils/errorParser';
+import { parseApiError } from '../../../utils/errorParser';
 import type {
   PreconfigCheckReport,
   PreconfigImportSummary,
   PreconfigStepMeta,
-} from '../types';
+} from '../../../types';
 import { WorkbookDropzone } from './tenantImport/WorkbookDropzone';
 import { FileCheckPanel } from './tenantImport/FileCheckPanel';
 import { StepRail } from './tenantImport/StepRail';
 import { StepPanel, type StepState } from './tenantImport/StepPanel';
 import { CompanyProfilePanel } from './tenantImport/CompanyProfilePanel';
-import { useI18n } from '../hooks/useI18n';
+import { useI18n } from '../../../hooks/useI18n';
 
 type Screen = 'pick-bu' | 'upload' | 'check' | 'steps';
 

@@ -1,8 +1,8 @@
 import { Check, Circle, CircleDot, Loader2, SkipForward, X } from 'lucide-react';
-import { cn } from '../../lib/utils';
-import type { PreconfigStepMeta } from '../../types';
+import { cn } from '../../../../lib/utils';
+import type { PreconfigStepMeta } from '../../../../types';
 import type { StepState } from './StepPanel';
-import { useI18n } from '../../hooks/useI18n';
+import { useI18n } from '../../../../hooks/useI18n';
 
 const ICONS = {
   pending: Circle,

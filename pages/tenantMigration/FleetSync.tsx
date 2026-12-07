@@ -1,6 +1,6 @@
-import { Card } from '../../components/ui/card';
-import { cn } from '../../lib/utils';
-import { useI18n } from '../../hooks/useI18n';
+import { Card } from '../../../../components/ui/card';
+import { cn } from '../../../../lib/utils';
+import { useI18n } from '../../../../hooks/useI18n';
 
 export interface MigrationSummary {
   up_to_date: number;

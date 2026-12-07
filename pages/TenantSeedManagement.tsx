@@ -1,25 +1,25 @@
 // src/pages/TenantSeedManagement.tsx
 import React, { useState, useEffect, useMemo, useRef, useCallback, type ReactElement } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Layout from '../components/Layout';
-import { PageHeader } from '../components/PageHeader';
-import { useAuth } from '../context/AuthContext';
-import { fetchAllBusinessUnits } from '../utils/fetchAllBusinessUnits';
-import tenantSeedService from '../services/tenantSeedService';
-import { getErrorDetail } from '../utils/errorParser';
-import { handleSeedError } from '../utils/seedError';
-import { generateCSV, downloadCSV } from '../utils/csvExport';
-import { mapWithConcurrency } from '../utils/concurrent';
-import { useGlobalShortcuts } from '../components/KeyboardShortcuts';
-import { Badge } from '../components/ui/badge';
-import { Button } from '../components/ui/button';
-import { Card, CardContent, CardHeader } from '../components/ui/card';
-import { DataTable } from '../components/ui/data-table';
-import { Tooltip } from '../components/ui/tooltip';
-import { DevDebugSheet } from '../components/ui/dev-debug-sheet';
-import { EmptyState } from '../components/EmptyState';
-import { TableSkeleton } from '../components/TableSkeleton';
-import { SearchInput } from '../components/SearchInput';
+import Layout from '../../../components/Layout';
+import { PageHeader } from '../../../components/PageHeader';
+import { useAuth } from '../../../context/AuthContext';
+import { fetchAllBusinessUnits } from '../../../utils/fetchAllBusinessUnits';
+import tenantSeedService from '../../../services/tenantSeedService';
+import { getErrorDetail } from '../../../utils/errorParser';
+import { handleSeedError } from '../../../utils/seedError';
+import { generateCSV, downloadCSV } from '../../../utils/csvExport';
+import { mapWithConcurrency } from '../../../utils/concurrent';
+import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
+import { Badge } from '../../../components/ui/badge';
+import { Button } from '../../../components/ui/button';
+import { Card, CardContent, CardHeader } from '../../../components/ui/card';
+import { DataTable } from '../../../components/ui/data-table';
+import { Tooltip } from '../../../components/ui/tooltip';
+import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
+import { EmptyState } from '../../../components/EmptyState';
+import { TableSkeleton } from '../../../components/TableSkeleton';
+import { SearchInput } from '../../../components/SearchInput';
 import { withTooltip } from './TenantMigrationManagement';
 import { SeedFleetSummary } from './tenantSeed/SeedFleetSummary';
 import { SeedSetPickerDialog, type SeedSetOption } from './tenantSeed/SeedSetPickerDialog';
@@ -37,9 +37,9 @@ import {
 import { Download, Database, RefreshCw, Loader2, Sprout } from 'lucide-react';
 import { toast } from 'sonner';
 import type { ColumnDef } from '@tanstack/react-table';
-import type { BusinessUnit, SeedDeploySummary, SeedProgressEvent } from '../types';
-import { useI18n } from '../hooks/useI18n';
-import { BACKSTAGE_SCOPED_RECORD } from '../utils/permissions';
+import type { BusinessUnit, SeedDeploySummary, SeedProgressEvent } from '../../../types';
+import { useI18n } from '../../../hooks/useI18n';
+import { BACKSTAGE_SCOPED_RECORD } from '../../../utils/permissions';
 
 interface SeedBatch {
   index: number;

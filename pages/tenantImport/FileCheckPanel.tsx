@@ -1,8 +1,8 @@
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
-import type { PreconfigCheckReport, PreconfigStepMeta } from '../../types';
-import { useI18n } from '../../hooks/useI18n';
-import type { TKey } from '../../i18n/types';
+import { Badge } from '../../../../components/ui/badge';
+import { Button } from '../../../../components/ui/button';
+import type { PreconfigCheckReport, PreconfigStepMeta } from '../../../../types';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { TKey } from '../../../../i18n/types';
 
 // เก็บ TKey ไม่ใช่ข้อความ — const ระดับโมดูลเรียก hook ไม่ได้
 const STATUS_LABEL: Record<PreconfigCheckReport['steps'][number]['status'], TKey> = {

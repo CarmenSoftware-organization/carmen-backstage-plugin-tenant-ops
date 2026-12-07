@@ -5,19 +5,19 @@ import { render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 
-vi.mock('../components/Layout', () => ({ default: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }));
-vi.mock('../components/KeyboardShortcuts', () => ({ useGlobalShortcuts: () => {} }));
-vi.mock('../context/AuthContext', () => ({ useAuth: vi.fn() }));
-vi.mock('../services/businessUnitService', () => ({ default: { getAll: vi.fn() } }));
-vi.mock('../services/tenantMigrationService', () => ({
+vi.mock('../../../components/Layout', () => ({ default: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }));
+vi.mock('../../../components/KeyboardShortcuts', () => ({ useGlobalShortcuts: () => {} }));
+vi.mock('../../../context/AuthContext', () => ({ useAuth: vi.fn() }));
+vi.mock('../../../services/businessUnitService', () => ({ default: { getAll: vi.fn() } }));
+vi.mock('../../../services/tenantMigrationService', () => ({
   default: { getStatus: vi.fn(), deployStream: vi.fn(), deployAllStream: vi.fn() },
 }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() } }));
 
 import TenantMigrationManagement from './TenantMigrationManagement';
-import businessUnitService from '../services/businessUnitService';
-import tenantMigrationService from '../services/tenantMigrationService';
-import { useAuth } from '../context/AuthContext';
+import businessUnitService from '../../../services/businessUnitService';
+import tenantMigrationService from '../../../services/tenantMigrationService';
+import { useAuth } from '../../../context/AuthContext';
 
 // hasPermission stand-in: read is always granted (the route requires it); apply is the variable.
 const authAs = (canApply: boolean) =>

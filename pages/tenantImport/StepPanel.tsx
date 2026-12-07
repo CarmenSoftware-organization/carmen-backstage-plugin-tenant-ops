@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2, Play, RefreshCw } from 'lucide-react';
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
-import { Input } from '../../components/ui/input';
-import { Label } from '../../components/ui/label';
+import { Badge } from '../../../../components/ui/badge';
+import { Button } from '../../../../components/ui/button';
+import { Input } from '../../../../components/ui/input';
+import { Label } from '../../../../components/ui/label';
 import {
   Dialog,
   DialogContent,
@@ -11,9 +11,9 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '../../components/ui/dialog';
-import { useI18n } from '../../hooks/useI18n';
-import type { TKey } from '../../i18n/types';
+} from '../../../../components/ui/dialog';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { TKey } from '../../../../i18n/types';
 import type {
   PreconfigDuplicateMode,
   PreconfigImportOptions,
@@ -21,7 +21,7 @@ import type {
   PreconfigPreview,
   PreconfigPreviewRow,
   PreconfigStepMeta,
-} from '../../types';
+} from '../../../../types';
 
 export interface StepState {
   status: 'pending' | 'previewing' | 'previewed' | 'importing' | 'completed' | 'skipped' | 'error';

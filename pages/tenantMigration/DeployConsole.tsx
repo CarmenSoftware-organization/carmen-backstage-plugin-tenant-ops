@@ -1,8 +1,8 @@
 import { Loader2 } from 'lucide-react';
-import { cn } from '../../lib/utils';
+import { cn } from '../../../../lib/utils';
 import type { BatchProgress } from '../TenantMigrationManagement';
-import { useI18n } from '../../hooks/useI18n';
-import { lineTone } from '../../utils/logLineTone';
+import { useI18n } from '../../../../hooks/useI18n';
+import { lineTone } from '../../../../utils/logLineTone';
 
 /** Live terminal for deploy-all: progress + a streaming log of each tenant's migrations. */
 export function DeployConsole({ batch }: { batch: BatchProgress | null }) {

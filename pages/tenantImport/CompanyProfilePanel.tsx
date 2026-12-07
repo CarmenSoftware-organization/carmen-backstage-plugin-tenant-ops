@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Loader2, RefreshCw, Save } from 'lucide-react';
 import { toast } from 'sonner';
-import { Badge } from '../../components/ui/badge';
-import { Button } from '../../components/ui/button';
-import { cn } from '../../lib/utils';
-import businessUnitService from '../../services/businessUnitService';
-import currencyService from '../../services/currencyService';
+import { Badge } from '../../../../components/ui/badge';
+import { Button } from '../../../../components/ui/button';
+import { cn } from '../../../../lib/utils';
+import businessUnitService from '../../../../services/businessUnitService';
+import currencyService from '../../../../services/currencyService';
 import preconfigImportService from '../../services/preconfigImportService';
-import { parseApiError } from '../../utils/errorParser';
-import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../utils/docVersion';
-import type { BusinessUnit, PreconfigStepMeta, TenantCurrency } from '../../types';
-import { useI18n } from '../../hooks/useI18n';
-import type { TFunction } from '../../i18n/types';
+import { parseApiError } from '../../../../utils/errorParser';
+import { getDocVersion, isVersionConflict, notifyVersionConflict } from '../../../../utils/docVersion';
+import type { BusinessUnit, PreconfigStepMeta, TenantCurrency } from '../../../../types';
+import { useI18n } from '../../../../hooks/useI18n';
+import type { TFunction } from '../../../../i18n/types';
 
 // The one "Company Profile" label the backend catalog (preconfig-catalog.ts) still excludes
 // from `step.columns`, so the preview response carries no signal about it — it appears in

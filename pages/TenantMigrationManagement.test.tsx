@@ -15,9 +15,8 @@ vi.mock('../../../services/tenantMigrationService', () => ({
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() } }));
 
 import TenantMigrationManagement from './TenantMigrationManagement';
-import businessUnitService from '../../../services/businessUnitService';
-import tenantMigrationService from '../../../services/tenantMigrationService';
-import { useAuth } from '../../../context/AuthContext';
+import { useAuth } from '@carmen/backstage-plugin-sdk/hooks';
+import { businessUnitService, tenantMigrationService } from '@carmen/backstage-plugin-sdk/api';
 
 // hasPermission stand-in: read is always granted (the route requires it); apply is the variable.
 const authAs = (canApply: boolean) =>

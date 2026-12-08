@@ -1,35 +1,47 @@
 // src/pages/TenantMigrationManagement.tsx
 import React, { useState, useEffect, useMemo, useRef, useCallback, type ReactElement } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
-import { useAuth } from '../../../context/AuthContext';
-import { fetchAllBusinessUnits } from '../../../utils/fetchAllBusinessUnits';
-import { getErrorDetail } from '../../../utils/errorParser';
-import { generateCSV, downloadCSV } from '../../../utils/csvExport';
-import { useGlobalShortcuts } from '../../../components/KeyboardShortcuts';
-import { Badge } from '../../../components/ui/badge';
-import { Button } from '../../../components/ui/button';
-import { Card, CardContent, CardHeader } from '../../../components/ui/card';
-import { DataTable } from '../../../components/ui/data-table';
-import { EmptyState } from '../../../components/EmptyState';
-import { TableSkeleton } from '../../../components/TableSkeleton';
-import { Tooltip } from '../../../components/ui/tooltip';
-import { TenantMigrationResolveDialog } from '../../../components/TenantMigrationResolveDialog';
+import {
+  Layout,
+  PageHeader,
+  useGlobalShortcuts,
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  DataTable,
+  EmptyState,
+  TableSkeleton,
+  Tooltip,
+  TenantMigrationResolveDialog,
+  SearchInput,
+  ConfirmDialog,
+  DevDebugSheet,
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useAuth, useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { tenantMigrationService } from '@carmen/backstage-plugin-sdk/api';
+import {
+  fetchAllBusinessUnits,
+  getErrorDetail,
+  generateCSV,
+  downloadCSV,
+  handleMigrationError,
+  parseFailedMigration,
+  mapWithConcurrency,
+  BACKSTAGE_SCOPED_RECORD,
+} from '@carmen/backstage-plugin-sdk/utils';
+import type {
+  BusinessUnit,
+  TenantMigrationStatus,
+  ProgressEvent,
+  BatchDeploySummary,
+} from '@carmen/backstage-plugin-sdk/types';
 import { Download, Database, RefreshCw, Loader2, Play, Wrench, LayoutDashboard } from 'lucide-react';
 import { toast } from 'sonner';
-import { SearchInput } from '../../../components/SearchInput';
-import type { BusinessUnit, TenantMigrationStatus, ProgressEvent, BatchDeploySummary } from '../../../types';
 import type { ColumnDef } from '@tanstack/react-table';
-import tenantMigrationService from '../../../services/tenantMigrationService';
-import { ConfirmDialog } from '../../../components/ui/confirm-dialog';
-import { handleMigrationError, parseFailedMigration } from '../../../utils/migrationError';
-import { mapWithConcurrency } from '../../../utils/concurrent';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
 import { FleetSync } from './tenantMigration/FleetSync';
 import { DeployConsole } from './tenantMigration/DeployConsole';
-import { useI18n } from '../../../hooks/useI18n';
-import { BACKSTAGE_SCOPED_RECORD } from '../../../utils/permissions';
 
 type RowStatus = 'unknown' | 'up_to_date' | 'pending' | 'error';
 

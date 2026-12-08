@@ -1,5 +1,5 @@
 // src/pages/tenantSeed/seedRowState.ts
-import type { BusinessUnit, TenantSeedStatus } from '../../../../types';
+import type { BusinessUnit, TenantSeedStatus } from '@carmen/backstage-plugin-sdk/types';
 
 export type SeedRowStatus = 'unknown' | 'seeded' | 'missing' | 'no_db' | 'error';
 

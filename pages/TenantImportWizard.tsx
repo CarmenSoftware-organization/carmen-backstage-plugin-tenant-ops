@@ -1,27 +1,32 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, FileSpreadsheet, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
-import Layout from '../../../components/Layout';
-import { PageHeader } from '../../../components/PageHeader';
-import { Button } from '../../../components/ui/button';
-import { Card, CardContent } from '../../../components/ui/card';
-import { BuSwitcher } from '../../../components/BuSwitcher';
-import { DevDebugSheet } from '../../../components/ui/dev-debug-sheet';
-import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges';
-import type { BusinessUnitOption } from '../../../hooks/useBusinessUnitSearch';
-import preconfigImportService from '../services/preconfigImportService';
-import { parseApiError } from '../../../utils/errorParser';
+import {
+  Layout,
+  PageHeader,
+  Button,
+  Card,
+  CardContent,
+  BuSwitcher,
+  DevDebugSheet,
+} from '@carmen/backstage-plugin-sdk/ui';
+import {
+  useUnsavedChanges,
+  type BusinessUnitOption,
+  useI18n,
+} from '@carmen/backstage-plugin-sdk/hooks';
+import { parseApiError } from '@carmen/backstage-plugin-sdk/utils';
 import type {
   PreconfigCheckReport,
   PreconfigImportSummary,
   PreconfigStepMeta,
-} from '../../../types';
+} from '@carmen/backstage-plugin-sdk/types';
+import preconfigImportService from '../services/preconfigImportService';
 import { WorkbookDropzone } from './tenantImport/WorkbookDropzone';
 import { FileCheckPanel } from './tenantImport/FileCheckPanel';
 import { StepRail } from './tenantImport/StepRail';
 import { StepPanel, type StepState } from './tenantImport/StepPanel';
 import { CompanyProfilePanel } from './tenantImport/CompanyProfilePanel';
-import { useI18n } from '../../../hooks/useI18n';
 
 type Screen = 'pick-bu' | 'upload' | 'check' | 'steps';
 

@@ -1,8 +1,8 @@
 // src/pages/tenantSeed/SeedFleetSummary.tsx
 import React from 'react';
-import { Card } from '../../../../components/ui/card';
-import { cn } from '../../../../lib/utils';
-import { useI18n } from '../../../../hooks/useI18n';
+import { Card } from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
 import type { SeedFleetCounts } from './seedRowState';
 
 interface SeedFleetSummaryProps {

@@ -1,8 +1,8 @@
 import { Check, Circle, CircleDot, Loader2, SkipForward, X } from 'lucide-react';
-import { cn } from '../../../../lib/utils';
-import type { PreconfigStepMeta } from '../../../../types';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import { cn } from '@carmen/backstage-plugin-sdk/utils';
+import type { PreconfigStepMeta } from '@carmen/backstage-plugin-sdk/types';
 import type { StepState } from './StepPanel';
-import { useI18n } from '../../../../hooks/useI18n';
 
 const ICONS = {
   pending: Circle,

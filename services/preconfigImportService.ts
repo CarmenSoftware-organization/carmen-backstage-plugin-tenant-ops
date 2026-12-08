@@ -1,6 +1,4 @@
-import api from '../../../services/api';
-import { appSecretHeader } from '../../../services/appIdentity';
-import { refreshAccessToken } from '../../../services/tokenRefresh';
+import { api, appSecretHeader, refreshAccessToken } from '@carmen/backstage-plugin-sdk/api';
 import type {
   PreconfigCheckReport,
   PreconfigImportEvent,
@@ -8,7 +6,7 @@ import type {
   PreconfigImportSummary,
   PreconfigPreview,
   PreconfigStepMeta,
-} from '../../../types';
+} from '@carmen/backstage-plugin-sdk/types';
 
 // Preconfig master-data import. Requires the `data_import.manage` platform permission;
 // the axios interceptor supplies the bearer token + x-app-id.

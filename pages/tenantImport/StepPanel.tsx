@@ -1,19 +1,19 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2, Play, RefreshCw } from 'lucide-react';
-import { Badge } from '../../../../components/ui/badge';
-import { Button } from '../../../../components/ui/button';
-import { Input } from '../../../../components/ui/input';
-import { Label } from '../../../../components/ui/label';
 import {
+  Badge,
+  Button,
+  Input,
+  Label,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '../../../../components/ui/dialog';
-import { useI18n } from '../../../../hooks/useI18n';
-import type { TKey } from '../../../../i18n/types';
+} from '@carmen/backstage-plugin-sdk/ui';
+import { useI18n } from '@carmen/backstage-plugin-sdk/hooks';
+import type { TKey } from '@carmen/backstage-plugin-sdk/i18n';
 import type {
   PreconfigDuplicateMode,
   PreconfigImportOptions,
@@ -21,7 +21,7 @@ import type {
   PreconfigPreview,
   PreconfigPreviewRow,
   PreconfigStepMeta,
-} from '../../../../types';
+} from '@carmen/backstage-plugin-sdk/types';
 
 export interface StepState {
   status: 'pending' | 'previewing' | 'previewed' | 'importing' | 'completed' | 'skipped' | 'error';
